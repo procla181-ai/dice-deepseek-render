@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dice-deepseek-analysis
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: ANALYSIS_RATE_LIMIT
+        value: "30"
